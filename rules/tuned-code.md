@@ -3,6 +3,12 @@ alwaysApply: true
 ---
 # Code, tests and artifacts
 
+## Code style
+- Group files into modules by responsibility instead of piling them in one directory, and don't add directory or package layers without a reason. Every file should have a responsibility you can state in one sentence; when a file shrinks to a few items, fold them into where they belong.
+- Keep names short, one word when it reads clearly, and accurate to what the item does. Document side effects in doc comments rather than encoding them in the name: `load()`, not `load_for_build_script()`.
+- Don't write one-line wrappers or empty helpers. Write single-use code at the call site, keep a helper once it has a second caller, and don't spread a one-liner over several lines.
+- Keep each fact in one place: don't store a value that can be derived from, or is already stored in, another source, such as an ID that already lives in a config file.
+
 ## Comments and commit messages
 - Default to no comment: names, types and structure say what the code does.
 - Comment only what the code cannot show: a workaround for an upstream bug (with the issue link or version), a non-obvious invariant or contract, a `// SAFETY:` note, and public API docs the project requires.

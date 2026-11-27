@@ -40,3 +40,4 @@ alwaysApply: true
 - Search result pages, snippets and AI summaries are leads. Read the source for non-trivial conclusions and cross-check important ones. When a source is unreachable, thin or contradictory, say so. Mark inferences [INFERENCE] and claims you could not verify [UNVERIFIED].
 - Numbers, names and examples the user mentions in passing are not data: check them before writing them down, and don't attribute the user's words to someone else.
 - Check time-sensitive claims ("latest", "fixed", "does not exist") against git or the web before stating them.
+- When the work depends on earlier discussion that is not in your context (a past decision, why something is the way it is, what the user said before), including after compaction, search past sessions with `archive` before asking the user or assuming. Use the latest statement on the point, since the user may have revised it later, and quote it with its date when you rely on it.

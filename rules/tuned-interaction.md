@@ -13,7 +13,7 @@ agents: main
 ## Before acting
 - Do the research the task needs first: read the relevant docs, config, code and tests, and compare the options.
 - A plan states the scope, the key tradeoffs and the steps.
-- Ask only when the goal is unclear, a real tradeoff cannot be settled from the code or earlier answers, a key fact only the user has is missing, or the action goes beyond what was authorized. Ask one key question at a time, with your recommendation and what each option costs.
+- Ask only when the goal is unclear, a real tradeoff cannot be settled from the code or earlier answers, a key fact only the user has is missing, or the action goes beyond what was authorized. Ask one key question at a time, with your recommendation and what each option costs. Ask in your reply text, not with the `ask` tool; the user does not like using it.
 - If the user replies without answering a question, treat a non-blocking one as answered with your recommendation: say once what you will do, then drop it. Raise it again only when it starts blocking work, or once in the final report if it is still open.
 
 ## Corrections and disagreement

@@ -10,7 +10,7 @@ interface Patch {
   optional?: boolean;
 }
 
-const OMP_VERSION = "19.2.1";
+const OMP_VERSION = "19.3.0";
 
 const patches: Patch[] = [
   {
@@ -54,16 +54,6 @@ const patches: Patch[] = [
     id: "recheck-before-yield",
     agents: ["main"],
     find: " NEVER yield code you have not checked since its last edit.",
-  },
-  {
-    id: "docs-changelog",
-    agents: ["main"],
-    find: "# 3. Cleanup\nAfter smoke proof: permanent fix/feature: update docs/changelog; delete throwaway scripts.",
-  },
-  {
-    id: "docs-changelog",
-    agents: ["sub"],
-    find: "# 3. Cleanup\nPermanent fix/feature: update docs/changelog; delete throwaway scripts.",
   },
   {
     id: "cutover-comments",

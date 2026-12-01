@@ -10,9 +10,21 @@ interface Patch {
   optional?: boolean;
 }
 
-const OMP_VERSION = "19.3.0";
+const OMP_VERSION = "19.4.0";
 
 const patches: Patch[] = [
+  {
+    id: "unexpected-changes",
+    agents: ["main", "sub"],
+    find: "Unexpected repo changes are the user's; adapt. ",
+    replace: "",
+  },
+  {
+    id: "edge-case-tests",
+    agents: ["main"],
+    find: "- New tests ONLY on request or for edge cases.",
+    replace: "- New tests ONLY on request.",
+  },
   {
     id: "advance-the-task",
     agents: ["main", "sub"],
@@ -26,12 +38,12 @@ const patches: Patch[] = [
   {
     id: "verify-before-yield",
     agents: ["main"],
-    find: "- Before yielding, MUST verify every code change once, after your last edit: the cheapest check that covers it. NEVER run checks while edits are still coming.",
+    find: "- Before yielding, MUST verify every code change after your last edit: the cheapest checks that cover it, plus each edge case the request names. NEVER run checks while edits are still coming.",
   },
   {
     id: "name-the-check",
     agents: ["main"],
-    find: "- A reply to a code change MUST name the check you ran after your last edit, and its result. No such check? You are not done: run it, then reply.",
+    find: "- A reply to a code change MUST name the checks you ran after your last edit, and their results. None? You are not done: run them, then reply.",
   },
   {
     id: "empty-critical",
@@ -47,13 +59,13 @@ const patches: Patch[] = [
   {
     id: "checks-critical",
     agents: ["main"],
-    find: ", and NEVER yield a code change unverified: one check after the last edit, the cheapest that covers it.",
+    find: ", and NEVER yield a code change unverified: after the last edit, run the cheapest checks that cover it and each edge case the request names.",
     replace: ".",
   },
   {
     id: "recheck-before-yield",
     agents: ["main"],
-    find: " NEVER yield code you have not checked since its last edit.",
+    find: "- Unless you see green after your last change, continue the process, NEVER yield.",
   },
   {
     id: "cutover-comments",

@@ -18,6 +18,7 @@ alwaysApply: true
 
 ## Verification
 - Run only checks that answer an open uncertainty: scope shared changes to affected consumers, don't re-run passing checks on untouched code, and skip a smoke run when the real run already exercises the same path.
+- A check that replaces the part under test with fakes proves nothing about it. When the real path cannot be run, say it is unverified and where it will first run for real.
 - Report failures, unverified items and their impact plainly as they are.
 - Stop retrying when the same root cause persists with no new evidence: report it and continue with unblocked work.
 

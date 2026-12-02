@@ -26,6 +26,11 @@ const patches: Patch[] = [
     replace: "- New tests ONLY on request.",
   },
   {
+    id: "edge-case-runs",
+    agents: ["main"],
+    find: "- **Edge cases the request names** (inputs, orderings, error paths, limits): MUST run each one after your last edit, as a test, script, or CLI call; reasoning a case through is not running it.",
+  },
+  {
     id: "advance-the-task",
     agents: ["main", "sub"],
     find: "- Each response MUST advance the task; completion only stopping condition.",
